@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>情书</title>
+    <style>
+      body {
+        background-color: #f5f5dc; /* 米白色 */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: "Microsoft YaHei", sans-serif;
+        overflow: hidden; /* 关键：防止出现滚动条 */
+      }
+
+      .container {
+        text-align: center;
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+      }
+
+      #main-image {
+        width: 300px;
+        height: 300px;
+        object-fit: contain;
+        transition: all 0.3s ease;
+      }
+
+      #question {
+        font-size: 2rem;
+        color: #333;
+        margin: 20px 0;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 20px;
+        position: relative; /* 关键：使子元素可以使用绝对定位 */
+      }
+
+      #btn-yes {
+        background-color: #ff69b4; /* 粉色 */
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 20px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      #btn-no {
+        background-color: #3498db; /* 蓝色 */
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 20px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease; /* 添加过渡动画 */
+        position: relative; /* 关键：相对于自身或父元素定位 */
+      }
+
+      /* 成功后的全屏样式 */
+      .full-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #f5f5dc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="main-container">
+      <img id="main-image" src="1.png" alt="卡通图案" />
+      <h1 id="question">你能和我在一起吗？</h1>
+      <div class="buttons" id="btn-group">
+        <button id="btn-yes">同意</button>
+        <button id="btn-no">不行</button>
+      </div>
+    </div>
+
+    <script>
+      const btnYes = document.getElementById("btn-yes");
+      const btnNo = document.getElementById("btn-no");
+      const mainImage = document.getElementById("main-image");
+      const question = document.getElementById("question");
+      const btnGroup = document.getElementById("btn-group");
+
+      let yesSize = 1.2;
+      let noSize = 1.2;
+      let clickCount = 0;
+      let noButtonX = 0; // 记录不行的按钮的 X 轴偏移量
+
+      const messages = [
+        "要不再考虑考虑？",
+        "再想想呢...",
+        "是不是点错了？",
+        "真的吗？",
+        "你确定要拒绝我吗？",
+        "我会很伤心的...",
+      ];
+
+      btnNo.addEventListener("click", () => {
+        clickCount++;
+
+        // 切换图片为哭泣图
+        mainImage.src = "2.png";
+
+        // 随机切换文字
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        btnNo.innerText = randomMsg;
+
+        // “同意”按钮变大
+        yesSize += 0.5;
+        btnYes.style.transform = `scale(${yesSize})`;
+        btnYes.style.padding = `${10 + clickCount * 5}px ${
+          30 + clickCount * 10
+        }px`;
+
+        // “不行”按钮变小并向右逃离
+        noSize = Math.max(0.4, noSize - 0.1);
+        noButtonX += 100; // 每次点击向右移动 100px
+        btnNo.style.transform = `scale(${noSize})`;
+        btnNo.style.left = `${noButtonX}px`; // 设置左边距
+
+        // 如果“同意”按钮太大，触发强制逻辑
+        if (yesSize > 10) {
+          btnNo.style.display = "none";
+        }
+      });
+
+      btnYes.addEventListener("click", () => {
+        // 清空当前内容
+        document.body.innerHTML = `
+                <div class="full-screen">
+                    <img src="3.png" style="width: 400px;">
+                    <h1 style="color: #e91e63; margin-top: 20px;">从此两豚过上了没羞没躁的幸福生活</h1>
+                </div>
+            `;
+
+        // 撒点小花瓣效果（可选）
+        confetti();
+      });
+
+      // 简单的纸屑效果函数
+      function confetti() {
+        // 这里可以添加粒子特效代码，为保持简洁暂略
+      }
+    </script>
+  </body>
+</html>
